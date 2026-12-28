@@ -1,5 +1,9 @@
 ﻿import type { Metadata } from "next";
-import Craft, { Preloader } from "@/components/AwwwardsFX";
+import LuxuryPolish from "@/components/LuxuryPolish";
+import Preloader from "@/components/Preloader";
+import Callouts from "@/components/Callouts";
+import WatchExploded from "@/components/WatchExploded";
+import Craft from "@/components/AwwwardsFX";
 import Collector from "@/components/Collector";
 import CustomCursor from "@/components/CustomCursor";
 import MoreFX from "@/components/MoreFX";
@@ -15,12 +19,15 @@ export default function Page() {
   return (
     <>
       <Preloader />
+      <LuxuryPolish />
       <main>
         <WatchShowcase />
         <VideoSection />
         <SweepReveal />
         <WatchBox />
+        <WatchExploded />
         <Craft />
+        <Callouts />
         <Collector />
         <MoreFX />
         <ScrollEffects />
@@ -29,6 +36,10 @@ export default function Page() {
     </>
   );
 }
+
+
+
+
 
 
 

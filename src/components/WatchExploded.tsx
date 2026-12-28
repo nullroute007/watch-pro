@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -38,6 +38,8 @@ export default function WatchExploded() {
       gsap.set(".part, .label, .t-design, .t-real", { autoAlpha: 0 });
       const spread = (i: number) => `${(2 - i) * 14}vh`;
 
+      const spin = gsap.to(".gear", { rotate: 360, repeat: -1, duration: 8, ease: "none" });
+      ScrollTrigger.create({ onUpdate: s => gsap.fromTo(spin, { timeScale: 1 + Math.abs(s.getVelocity()) / 500 }, { timeScale: 1, overwrite: true }) });
       gsap.timeline({
         scrollTrigger: { trigger: root.current, start: "top top", end: "+=3500", pin: true, scrub: true },
       })
@@ -46,7 +48,7 @@ export default function WatchExploded() {
         .to(".part", { y: spread, duration: 2, ease: "power2.inOut" }) // khulna
         .to(".flat", { scaleY: 0.45, duration: 2, ease: "power2.inOut" }, "<")
         .to(".label", { autoAlpha: 1, stagger: 0.3 })
-        .to(".gear", { rotate: 360, duration: 3, ease: "none" })
+        .to({}, { duration: 2 })
         .to(".label, .t-design", { autoAlpha: 0 })
         .to(".part", { y: 0, duration: 2, ease: "power2.inOut" }) // judna
         .to(".flat", { scaleY: 1, duration: 2 }, "<")
@@ -78,3 +80,4 @@ export default function WatchExploded() {
     </section>
   );
 }
+

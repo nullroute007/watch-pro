@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -14,9 +14,7 @@ export default function ScrollEffects() {
       const loop = (t: string, v: gsap.TweenVars) =>
         gsap.to(t, { repeat: -1, yoyo: true, duration: 2, ease: "sine.inOut", ...v });
 
-      from(".word", { yPercent: 120, rotate: 12, autoAlpha: 0, stagger: 0.12 });
       gsap.to("h1", { y: -90, filter: "blur(8px)", scrollTrigger: top });
-      from(".wrap-in", { scale: 0.3, rotate: -120, autoAlpha: 0, duration: 1.8 });
       gsap.to(".wrap", { scale: 0.8, y: 80, scrollTrigger: top });
       gsap.to(".orbits", { scale: 1.6, autoAlpha: 0, scrollTrigger: top });
       from(".halo", { scale: 0, duration: 2 });
@@ -34,7 +32,7 @@ export default function ScrollEffects() {
       from("figcaption", { y: 30, autoAlpha: 0, stagger: 0.2, scrollTrigger: on("#gallery") });
       loop(".shot", { backgroundPosition: "55% 45%", duration: 6 });
 
-      from("#editions h2", { x: -120, autoAlpha: 0, scrollTrigger: on("#editions") });
+      from("#editions h2", { yPercent: 100, clipPath: "inset(0 0 100% 0)", scrollTrigger: on("#editions") });
       from("#editions > p", { x: 120, autoAlpha: 0, scrollTrigger: on("#editions") });
       from(".serials button", { rotateX: -90, autoAlpha: 0, stagger: 0.02, clearProps: "all", scrollTrigger: on(".serials") });
       from("#editions .border-y", { scaleX: 0, scrollTrigger: on("#editions .border-y") });
@@ -48,3 +46,4 @@ export default function ScrollEffects() {
       style={{ transform: "scaleX(0)" }} />
   );
 }
+

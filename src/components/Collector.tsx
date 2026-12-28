@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -8,6 +8,7 @@ import { IMAGES } from "@/lib/images";
 
 gsap.registerPlugin(ScrollTrigger);
 
+import Caseback from "./Caseback";
 const SHOTS = ["Dial", "Crown", "Movement", "Strap"];
 const SPECS = [["Case diameter", "40 mm"], ["Thickness", "11.2 mm"], ["Power reserve", "72 hours"],
   ["Water resistance", "100 m"], ["Jewels", "31"]];
@@ -57,7 +58,7 @@ export default function Collector() {
             </button>
           ))}
         </div>
-        <div className="mt-8">
+        <Caseback serial={serial} /><div className="mt-8">
           <TactileButton variant="curtain" label={serial ? `Book viewing for #${serial}` : "Select a number first"}
             disabled={!serial} onClick={() => { setSent(false); dialog.current?.showModal(); }} />
         </div>
@@ -88,3 +89,4 @@ export default function Collector() {
     </>
   );
 }
+

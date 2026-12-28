@@ -1,8 +1,9 @@
-"use client";
+﻿"use client";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { IMAGES } from "@/lib/images";
+import Odometer from "./Odometer";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -73,7 +74,7 @@ export default function MoreFX() {
           <circle className="draw" cx="50" cy="50" r="45" fill="none" stroke="var(--line)" strokeWidth=".3" pathLength={1} strokeDasharray={1} />
         </svg>
         {STATS.map(([n, label]) => (
-          <p key={label}><span className="num font-display block text-6xl" data-to={n}>0</span>{label}</p>
+          <Odometer key={label} value={n} label={label} />
         ))}
       </div>
 
