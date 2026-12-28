@@ -17,7 +17,7 @@ export default function Page() {
       <Preloader />
       <main>
         <WatchShowcase />
-        {process.env.NODE_ENV === "development" && <VideoSection />}
+        <VideoSection />
         <SweepReveal />
         <WatchBox />
         <Craft />
@@ -29,6 +29,7 @@ export default function Page() {
     </>
   );
 }
+
 
 
 
