@@ -1,26 +1,57 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+:root { --bg:#E8E8E4; --fg:#2B2E30; --line:#9DA1A4; --accent:#CFCBB8; }
+[data-mode="lume"] { --bg:#101112; --fg:#E8E8E4; --line:#55595C; --accent:#CDEBD9; }
+@theme inline { --font-sans: var(--font-archivo); --font-display: var(--font-bodoni); }
+body { background:var(--bg); color:var(--fg); font-family:var(--font-sans); }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+.tb { position:relative; isolation:isolate; overflow:hidden; display:inline-flex;
+  align-items:center; gap:.5rem; padding:.9rem 1.6rem; border:1px solid var(--line);
+  cursor:pointer; transition:color .35s, gap .35s; }
+.tb:focus-visible { outline:2px solid var(--fg); outline-offset:3px; }
+.tb-hairline { border-radius:99px; }
+.tb-hairline .lbl { display:block; height:1.5em; overflow:hidden; }
+.tb-hairline .lbl span { display:block; transition:transform .4s; }
+.tb-hairline:hover .lbl span { transform:translateY(-100%); }
+.tb-frost { backdrop-filter:blur(12px); background:color-mix(in srgb,var(--bg) 40%,transparent);
+  box-shadow:inset 0 1px 0 rgb(255 255 255/.35); }
+.tb-reticle { border-color:transparent; }
+.tb-reticle::after { content:""; position:absolute; inset:0; transition:.35s;
+  --c:linear-gradient(var(--fg),var(--fg));
+  background:var(--c) 0 0,var(--c) 0 0,var(--c) 100% 0,var(--c) 100% 0,
+    var(--c) 0 100%,var(--c) 0 100%,var(--c) 100% 100%,var(--c) 100% 100%;
+  background-repeat:no-repeat; background-size:10px 1px,1px 10px; }
+.tb-reticle:hover::after { background-size:51% 1px,1px 51%; }
+.tb-deboss { background:var(--accent); color:#101112;
+  box-shadow:inset 0 1px 0 rgb(255 255 255/.6), inset 0 -2px 0 rgb(0 0 0/.25); }
+.tb-deboss:active { transform:scale(.96); }
+.tb-capsule { border:0; padding:0; gap:6px; }
+.tb-capsule .lbl, .tb-capsule i { border:1px solid var(--line); border-radius:99px; padding:.8rem 1.2rem; }
+.tb-capsule:hover { gap:0; }
+.tb-curtain::before { content:""; position:absolute; inset:0; z-index:-1; background:var(--fg);
+  transform:scaleY(0); transform-origin:bottom; transition:transform .4s; }
+.tb-curtain:hover { color:var(--bg); }
+.tb-curtain:hover::before { transform:scaleY(1); }
+.tb-sheen::after { content:""; position:absolute; top:0; bottom:0; width:14px; left:-30%;
+  transform:skewX(-25deg); background:rgb(255 255 255/.55); transition:left .55s; }
+.tb-sheen:hover::after { left:130%; }
+.tb-arrow i { transition:transform .35s; }
+.tb-arrow:hover i { transform:translateX(4px) rotate(45deg); }
+.tb-underline { border:0; padding:.25rem 0; }
+.tb-underline::after { content:""; position:absolute; left:0; bottom:0; width:100%; height:1px;
+  background:currentColor; transform:scaleX(0); transform-origin:left; transition:transform .35s; }
+.tb-underline:hover::after { transform:scaleX(1); }
+.ripple { animation: ripple .9s cubic-bezier(.7,0,.2,1) both; }
+@keyframes ripple { from { clip-path: circle(0%); } to { clip-path: circle(75%); } }
+body { background-image: radial-gradient(circle at 50% 20%, rgb(255 255 255 / .35), transparent 60%);
+  transition: background-color .7s, color .7s; }
+[data-mode="lume"] body { background-image: none; }
+h1, h2 { letter-spacing: -0.02em; line-height: 1.05; }
+::selection { background: var(--fg); color: var(--bg); }
+html.has-cursor * { cursor: none !important; }
+html.has-cursor dialog * { cursor: auto !important; }
+.c-ripple { position:fixed; width:40px; height:40px; margin:-20px; border:1px solid var(--fg);
+  border-radius:50%; animation: c-ripple .5s ease-out forwards; }
+@keyframes c-ripple { from { transform:scale(.2); } to { transform:scale(1.6); opacity:0; } }
+html, body { overflow-x: clip; }
+.halo, .orbits, .marquee-box, .hint { display: none; }
