@@ -28,11 +28,13 @@ export default function VideoSection() {
   return (
     <section ref={root} aria-label="Inside the movement"
       className="flex h-screen items-center justify-center overflow-hidden bg-black">
-      <video ref={video} src="/media/watch.mp4" muted playsInline preload="auto"
+      <video ref={video} src="/videos/local-test.mp4" muted playsInline preload="auto"
         className="h-full max-w-full object-contain" />
     </section>
   );
 }
+
+
 
 
 
