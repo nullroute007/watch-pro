@@ -16,13 +16,6 @@ export default function ScrollEffects() {
 
       gsap.to("h1", { y: -90, filter: "blur(8px)", scrollTrigger: top });
       gsap.to(".wrap", { scale: 0.8, y: 80, scrollTrigger: top });
-      gsap.to(".orbits", { scale: 1.6, autoAlpha: 0, scrollTrigger: top });
-      from(".halo", { scale: 0, duration: 2 });
-      loop(".orbit-a", { rotate: 360, duration: 30, yoyo: false, ease: "none" });
-      loop(".orbit-b", { rotate: -360, duration: 18, yoyo: false, ease: "none" });
-      loop(".float", { y: -14 });
-      loop(".hint-line", { scaleY: 0.2, duration: 1 });
-      loop(".marquee", { xPercent: -50, duration: 20, yoyo: false, ease: "none" });
       from(".spec", { x: -40, autoAlpha: 0, stagger: 0.2, delay: 0.8 });
       from(".eds .tb", { autoAlpha: 0, stagger: 0.1, delay: 1 });
       from(".ctrls .tb", { autoAlpha: 0, stagger: 0.1, delay: 1.2 });
@@ -46,4 +39,5 @@ export default function ScrollEffects() {
       style={{ transform: "scaleX(0)" }} />
   );
 }
+
 
