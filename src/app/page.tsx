@@ -8,8 +8,7 @@ import CustomCursor from "@/components/CustomCursor";
 import MoreFX from "@/components/MoreFX";
 import ScrollEffects from "@/components/ScrollEffects";
 import SweepReveal from "@/components/SweepReveal";
-import VideoSection from "@/components/VideoSection";
-import BoxVideo from "@/components/BoxVideo";
+import PortalZoom from "@/components/PortalZoom";
 import WatchBox from "@/components/WatchBox";
 import WatchShowcase from "@/components/WatchShowcase";
 
@@ -22,9 +21,9 @@ export default function Page() {
       <LuxuryPolish />
       <main>
         <WatchShowcase />
-        {process.env.NODE_ENV === "development" && <VideoSection />}
+        <PortalZoom />
         <SweepReveal />
-        {process.env.NODE_ENV === "development" ? <BoxVideo /> : <WatchBox />}
+        <WatchBox />
         <Craft />
         <Callouts />
         <Collector />
@@ -35,6 +34,7 @@ export default function Page() {
     </>
   );
 }
+
 
 
 

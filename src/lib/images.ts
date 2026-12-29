@@ -1,5 +1,5 @@
-const u = (id: string) =>
-  `https://images.unsplash.com/${id}?w=1600&q=80&auto=format&fit=crop`;
+﻿const u = (id: string) =>
+  `https://images.unsplash.com/${id}?w=2000&q=90&auto=format&fit=crop`;
 
 const a = u("photo-1767009951316-c3d2b63179ef");
 const b = u("photo-1691865179028-1729b766a5cd");
